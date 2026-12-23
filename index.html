@@ -496,6 +496,56 @@
       .members-grid { grid-template-columns: 1fr; }
     }
 
+        /* ===== 更新日志页 ===== */
+    .timeline { position: relative; padding-left: clamp(20px, 5vw, 32px); }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 6px; top: 8px; bottom: 8px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--accent), rgba(233,69,96,0.15));
+    }
+    .log-item {
+      position: relative;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: clamp(16px, 4vw, 22px) clamp(18px, 4vw, 26px);
+      margin-bottom: 16px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: all 0.3s;
+    }
+    .log-item::before {
+      content: "";
+      position: absolute;
+      left: calc(-1 * clamp(20px, 5vw, 32px) + 1px);
+      top: 24px;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid #1a1a2e;
+    }
+    .log-time {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: bold;
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
+    }
+    .log-text {
+      font-size: clamp(0.95rem, 2.5vw, 1.05rem);
+      color: #e8e8e8;
+      line-height: 1.7;
+    }
+    @media (min-width: 1024px) {
+      .log-item:hover {
+        border-color: rgba(233,69,96,0.4);
+        transform: translateY(-2px);
+        box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+      }
+    }
+
         /* ===== 电脑端：卡片悬停效果 ===== */
     @media (min-width: 1024px) {
       main { padding: 100px 40px; }
@@ -525,6 +575,7 @@
       <a href="#feedback" data-page="feedback">反馈</a>
       <a href="#cases" data-page="cases">案件</a>
       <a href="#invention" data-page="invention">21世纪最伟大的发明</a>
+      <a href="#changelog" data-page="changelog">更新日志</a>
     </nav>
   </header>
 
@@ -675,6 +726,24 @@
           <div class="video-note">视频已直接写进网页，无需任何外部文件，双击 index.html 即可离线观看。</div>
         <pre class="video-diag" id="videoDiag">正在探测视频文件…</pre>
         </div>
+      </div>
+    </section>
+
+    <!-- 更新日志 -->
+    <section class="page" id="changelog">
+      <h1>更新日志</h1>
+      <p class="subtitle">记录网站的每一次变化</p>
+      <div class="timeline">
+        <div class="log-item"><div class="log-time">9月26号 0:11</div><div class="log-text">网站已成立</div></div>
+        <div class="log-item"><div class="log-time">9月26号 0:52</div><div class="log-text">建立了，本地投票</div></div>
+        <div class="log-item"><div class="log-time">9月26号 1:53</div><div class="log-text">将本地投票换成云端投票</div></div>
+        <div class="log-item"><div class="log-time">9月26号 9:18</div><div class="log-text">建立了，假反馈</div></div>
+        <div class="log-item"><div class="log-time">9月26号 10:12</div><div class="log-text">将假反馈换成了真反馈</div></div>
+        <div class="log-item"><div class="log-time">9月26号 12:32</div><div class="log-text">建立了，成员页面</div></div>
+        <div class="log-item"><div class="log-time">9月26号 19:27</div><div class="log-text">建立了，案件页面</div></div>
+        <div class="log-item"><div class="log-time">9月30号 23:24</div><div class="log-text">建立了，21世纪最伟大的页面</div></div>
+        <div class="log-item"><div class="log-time">12月05号 21:04</div><div class="log-text">更新了，联系我们页面</div></div>
+        <div class="log-item"><div class="log-time">12月23号 12:36</div><div class="log-text">建立了，更新日志</div></div>
       </div>
     </section>
   </main>
